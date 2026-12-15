@@ -120,6 +120,8 @@ const DAYS: Day[] = [
         kicker: "Matahari terbenam",
         title: "Sunset Sanato",
         details: ["Bergambar dengan langit jingga", "Singgah di King Kong Mart", "Makan malam: Restoran Jawaher", "21.00 pertunjukan api di hotel 🔥"],
+        img: "sanato",
+        more: ["sanato2", "sanato3"],
       },
     ],
   },
