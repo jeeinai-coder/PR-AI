@@ -3,6 +3,7 @@ import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { Promo } from "./Promo";
+import { Bandung, BANDUNG_DURATION } from "./Bandung";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -24,6 +25,15 @@ export const RemotionRoot: React.FC = () => {
           textColor: "#1B1B2F",
           accentColor: "#FF7A59",
         }}
+      />
+      {/* Video itinerari Bandung 9:16, 60 saat. Teks dalam src/Bandung.tsx */}
+      <Composition
+        id="Bandung"
+        component={Bandung}
+        durationInFrames={BANDUNG_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Folder name="Elements">
         <Composition
