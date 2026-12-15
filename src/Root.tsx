@@ -4,6 +4,7 @@ import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { Promo } from "./Promo";
 import { Bandung, BANDUNG_DURATION } from "./Bandung";
+import { PhuQuoc, PHUQUOC_DURATION } from "./PhuQuoc";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -31,6 +32,15 @@ export const RemotionRoot: React.FC = () => {
         id="Bandung"
         component={Bandung}
         durationInFrames={BANDUNG_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {/* Video itinerari Phu Quoc 9:16. Teks dalam src/PhuQuoc.tsx */}
+      <Composition
+        id="PhuQuoc"
+        component={PhuQuoc}
+        durationInFrames={PHUQUOC_DURATION}
         fps={30}
         width={1080}
         height={1920}
