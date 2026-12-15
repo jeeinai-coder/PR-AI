@@ -146,7 +146,9 @@ const DAYS: Day[] = [
         icon: "🎢",
         kicker: "Pulau Hon Thom",
         title: "Roller Coaster & Eagle Eye",
-        details: ["Roller coaster yang mendebarkan", "Eagle Eye Observatory", "13.30 kereta kabel pulang"],
+        details: ["Roller coaster kayu di tengah hutan", "Eagle Eye Observatory", "13.30 kereta kabel pulang"],
+        img: "rollercoaster",
+        more: ["rollercoaster2"],
       },
       {
         time: "14.15",
