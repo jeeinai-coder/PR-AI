@@ -6,7 +6,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { ForestBackground } from "./ForestBackground";
+import { PhotoBackground } from "./PhotoBackground";
+import { JeeAvatar } from "./JeeAvatar";
 
 export type Slide = {
   label?: string;
@@ -20,6 +21,7 @@ export type InstaReelProps = {
   bgColor: string;
   textColor: string;
   accentColor: string;
+  bgImage: string;
 };
 
 // Video Reels Instagram: beberapa slaid teks, satu selepas satu.
@@ -44,9 +46,10 @@ const SlideView: React.FC<
   return (
     <AbsoluteFill
       style={{
-        justifyContent: "center",
+        justifyContent: "flex-start",
         alignItems: "center",
         padding: 72,
+        paddingTop: 200,
         opacity: fadeOut,
       }}
     >
@@ -123,6 +126,7 @@ export const InstaReel: React.FC<InstaReelProps> = ({
   bgColor,
   textColor,
   accentColor,
+  bgImage,
 }) => {
   return (
     <AbsoluteFill
@@ -131,7 +135,7 @@ export const InstaReel: React.FC<InstaReelProps> = ({
         fontFamily: "Arial, Helvetica, sans-serif",
       }}
     >
-      <ForestBackground />
+      <PhotoBackground src={bgImage} />
       {slides.map((s, i) => (
         <Sequence
           key={i}
@@ -146,6 +150,11 @@ export const InstaReel: React.FC<InstaReelProps> = ({
           />
         </Sequence>
       ))}
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center" }}>
+        <div style={{ marginBottom: -20 }}>
+          <JeeAvatar height={1000} />
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

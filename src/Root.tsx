@@ -36,6 +36,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{
           slideFrames: 75,
+          bgImage: "hutan.webp",
           bgColor: "#FFF4E6",
           textColor: "#1B1B2F",
           accentColor: "#FF7A59",

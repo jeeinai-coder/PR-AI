@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 .env
+
+# Gambar disimpan dalam Google Drive, bukan dalam repo
+public/hutan.webp
