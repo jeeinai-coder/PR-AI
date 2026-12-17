@@ -1,13 +1,16 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
-// Watak kartun Jee: tinggi lampai, kulit sawo matang, berkaca mata, rambut kelabu.
+// Watak kartun Jee: tinggi lampai, kulit sawo matang, berkaca mata,
+// rambut kelabu panjang paras bahu, kemeja berkolar biru gelap.
 // Warna boleh diubah di sini.
 const SKIN = "#B07A4F";
 const SKIN_SHADE = "#9A6841";
 const HAIR = "#A7A9AC";
 const HAIR_LIGHT = "#C9CBCE";
-const SHIRT = "#FF7A59";
-const PANTS = "#2E3440";
+const SHIRT = "#1F3A5F"; // biru gelap
+const SHIRT_LIGHT = "#2E5080";
+const COLLAR = "#F2F4F7";
+const PANTS = "#7A7F88"; // kelabu
 const SHOES = "#1B1B2F";
 const LINE = "#1B1B2F";
 
@@ -54,7 +57,16 @@ export const JeeAvatar: React.FC<{ height: number }> = ({ height }) => {
         d="M150,300 Q200,285 250,300 L258,580 L142,580 Z"
         fill={SHIRT}
       />
-      <path d="M185,300 L200,330 L215,300" fill="none" stroke="#FFF4E6" strokeWidth={6} />
+      {/* garis butang */}
+      <path d="M200,318 L200,560" stroke={SHIRT_LIGHT} strokeWidth={4} />
+      {[360, 410, 460, 510].map((y) => (
+        <circle key={y} cx={200} cy={y} r={5} fill={COLLAR} />
+      ))}
+      {/* poket */}
+      <rect x={215} y={360} width={28} height={30} rx={4} fill="none" stroke={SHIRT_LIGHT} strokeWidth={3} />
+      {/* kolar */}
+      <path d="M176,292 L200,318 L188,340 L166,304 Z" fill={COLLAR} />
+      <path d="M224,292 L200,318 L212,340 L234,304 Z" fill={COLLAR} />
       <rect x={142} y={560} width={116} height={22} rx={6} fill={PANTS} />
 
       {/* lengan kanan (melambai) */}
@@ -66,6 +78,12 @@ export const JeeAvatar: React.FC<{ height: number }> = ({ height }) => {
       {/* leher */}
       <rect x={185} y={250} width={30} height={50} rx={10} fill={SKIN_SHADE} />
 
+      {/* rambut panjang (belakang), paras bahu */}
+      <path
+        d="M128,170 Q120,95 200,88 Q280,95 272,170 L282,300 Q262,318 238,306 L236,230 L164,230 L162,306 Q138,318 118,300 Z"
+        fill={HAIR}
+      />
+
       {/* telinga */}
       <ellipse cx={137} cy={190} rx={12} ry={20} fill={SKIN_SHADE} />
       <ellipse cx={263} cy={190} rx={12} ry={20} fill={SKIN_SHADE} />
@@ -75,7 +93,7 @@ export const JeeAvatar: React.FC<{ height: number }> = ({ height }) => {
 
       {/* rambut kelabu */}
       <path
-        d="M134,175 Q130,95 200,92 Q272,92 266,175 Q256,130 222,125 Q200,140 168,128 Q142,138 134,175 Z"
+        d="M130,240 Q122,100 200,92 Q278,100 270,240 Q262,150 236,128 Q205,142 174,124 Q140,150 130,240 Z"
         fill={HAIR}
       />
       <path d="M170,110 Q205,96 240,112" fill="none" stroke={HAIR_LIGHT} strokeWidth={6} strokeLinecap="round" />
