@@ -6,6 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { ForestBackground } from "./ForestBackground";
 
 export type Slide = {
   label?: string;
@@ -45,10 +46,21 @@ const SlideView: React.FC<
       style={{
         justifyContent: "center",
         alignItems: "center",
-        padding: 96,
+        padding: 72,
         opacity: fadeOut,
       }}
     >
+      <div
+        style={{
+          backgroundColor: "rgba(255, 244, 230, 0.88)",
+          borderRadius: 48,
+          padding: "72px 64px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          boxShadow: "0 20px 60px rgba(0,0,0,0.18)",
+        }}
+      >
       {label ? (
         <div
           style={{
@@ -100,6 +112,7 @@ const SlideView: React.FC<
           {body}
         </div>
       ) : null}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -118,6 +131,7 @@ export const InstaReel: React.FC<InstaReelProps> = ({
         fontFamily: "Arial, Helvetica, sans-serif",
       }}
     >
+      <ForestBackground />
       {slides.map((s, i) => (
         <Sequence
           key={i}
