@@ -1,5 +1,6 @@
 import {
   AbsoluteFill,
+  Audio,
   Img,
   Sequence,
   cancelRender,
@@ -231,7 +232,7 @@ const DAYS: Day[] = [
 
 const INTRO = 165;
 const DAY_CARD = 66;
-const PLACE = 108;
+const PLACE = 114;
 const OUTRO = 165;
 
 export const PHUQUOC_DURATION =
@@ -852,5 +853,11 @@ export const PhuQuoc: React.FC = () => {
       <Outro />
     </Sequence>,
   );
-  return <AbsoluteFill style={{ backgroundColor: DEEP }}>{parts}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{ backgroundColor: DEEP }}>
+      {parts}
+      {/* Suara VO (ElevenLabs), setiap ayat sudah diselaraskan dengan babaknya */}
+      <Audio src={staticFile("phuquoc/vo.m4a")} />
+    </AbsoluteFill>
+  );
 };
